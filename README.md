@@ -57,3 +57,7 @@
 ## 규약
 
 제작 규약: https://github.com/hongyul67-cpu/links/blob/master/CONVENTIONS.md
+
+## 🖼️ 배우기 그림 (2026-10-01)
+- 그림은 `figs.js` 한 곳(13장 · 배우기 카드 10장 중 9장). 공용 도우미는 `https://hongyul67-cpu.github.io/links/fig.js` (사본 두지 않음).
+- `cards` 는 `index.html` 의 `LEARN[].t`(카드 제목)와 글자까지 같아야 카드 본문 아래에 붙는다. 수업 슬라이드는 없다.

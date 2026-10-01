@@ -29,6 +29,8 @@
         padding:16px 18px;margin-bottom:12px}
   .card h3{margin:0 0 8px;font-size:16px}
   .card .body{color:#333}
+  .card .lfig{margin-top:14px}
+  .card .lfig figcaption{color:#555}
   .kw{background:#eef4ff;color:#1d4ed8;border-radius:6px;padding:1px 6px;font-weight:700}
   .bad{background:#fdeeee;color:#b4292d;border-radius:6px;padding:1px 6px;font-weight:700}
 
@@ -128,6 +130,9 @@
   <div id="view"></div>
 </div>
 
+<!-- 배우기 그림 — 공용 도우미(links/fig.js, 사본 두지 않음) + 이 도구의 그림 모음(figs.js) -->
+<script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
+<script src="figs.js"></script>
 <script>
 /* ══════════════════════════════════════════════════════════════
    면접 마스터 — 고졸 공무원·공기업·대기업 면접 준비
@@ -1228,12 +1233,20 @@ function render(view){
 }
 
 /* ── 배우기 ── */
+/* 그림: figs.js 의 cards 에 카드 제목(c.t)이 있는 그림. 두 장 이상이면 격자로 */
+function learnFigs(title){
+  if(!window.FIG || !window.FIGS) return '';
+  const ks = Object.keys(FIGS).filter(k=>(FIGS[k].cards||[]).indexOf(title)>=0);
+  if(!ks.length) return '';
+  return `<div class="lfig">${ks.length>1 ? FIG.gallery(ks) : FIG.figure(ks[0])}</div>`;
+}
 function renderLearn(v){
   LEARN.forEach(c=>{
     v.appendChild(el(`<div class="card">
       <span class="pill">${c.unit||''}</span>
       <h3>${c.t}</h3>
       <div class="body">${c.body}</div>
+      ${learnFigs(c.t)}
     </div>`));
   });
   v.appendChild(el(`<div class="card row">
