@@ -1346,7 +1346,7 @@ function drawOrg(v, o, back){
   const card = el(`<div class="card">
     <div class="row" style="justify-content:space-between">
       <span class="pill">${o.c}</span>
-      <button class="btn" id="orgBack">${back==='cert' ? '← 가점 비교' : '← 기관 목록'}</button>
+      <button class="btn" id="orgBack">← 뒤로</button>
     </div>
     <h3 style="font-size:19px;margin-top:10px">${o.n}</h3>
     ${o.about ? `<div class="of about"><h4>🏢 어떤 곳인가</h4><div>${o.about}</div></div>` : ''}
