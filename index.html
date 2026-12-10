@@ -1252,6 +1252,7 @@ function renderLearn(v){
   v.appendChild(el(`<div class="card row">
     <b>다 읽었으면</b>
     <button class="btn btn-primary" id="goMock">🎤 모의 면접 해 보기</button>
+    <a class="btn" href="pair-sheet.html" target="_blank" rel="noopener">짝 면접 기록지 인쇄</a>
   </div>`));
   $('#goMock').onclick = ()=>document.querySelector('[data-view="mock"]').click();
 }
@@ -1543,6 +1544,7 @@ function pairPractice(q){
     : '이 연습 질문을 읽어 주세요. “본인이 직접 했거나 해 볼 행동을 한 가지 더 들려주시겠어요?”';
   const pair = el(`<details class="card qs">
     <summary>짝과 연습 · 꼬리질문에 30초로 다시 답하기</summary>
+    <p><a href="pair-sheet.html" target="_blank" rel="noopener">짝 면접 기록지 인쇄</a></p>
     <ol>
       <li><b>면접관</b> · ${prompt}</li>
       <li><b>지원자</b> · 첫 답변에서 빠진 내 행동 한 가지를 덧붙여 30초 안에 다시 답하세요.</li>
