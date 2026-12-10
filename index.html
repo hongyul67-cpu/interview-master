@@ -1442,6 +1442,7 @@ function drawHow(v){
       타이머가 목표 시간을 알려 줍니다. 시간이 지나도 멈추지 않으니 끝까지 말해도 됩니다.<br>
       답을 마치면 <b>꼬리질문과 답변 전략</b>이 공개됩니다. 그때 스스로 점수를 매기면
       부족한 질문만 <b>📕 내 약점 노트</b>에 모입니다.
+      짝과 함께라면 자기 점검 전에 면접관과 지원자로 나누어 30초 재답변을 해 보세요.
     </div>
     <div class="row" style="margin-top:12px">
       <button class="btn btn-primary" id="mkGo">🎤 질문 ${mock.list.length}개 시작</button>
@@ -1536,6 +1537,54 @@ function toggleRec(){
 }
 function stopRec(){ try{ if(rec && rec.state==='recording') rec.stop(); }catch(e){} }
 
+function pairPractice(q){
+  const prompt = q.follow && q.follow.length
+    ? '위의 꼬리질문 중 하나를 골라 지원자에게 읽어 주세요.'
+    : '이 연습 질문을 읽어 주세요. “본인이 직접 했거나 해 볼 행동을 한 가지 더 들려주시겠어요?”';
+  const pair = el(`<details class="card qs">
+    <summary>짝과 연습 · 꼬리질문에 30초로 다시 답하기</summary>
+    <ol>
+      <li><b>면접관</b> · ${prompt}</li>
+      <li><b>지원자</b> · 첫 답변에서 빠진 내 행동 한 가지를 덧붙여 30초 안에 다시 답하세요.</li>
+      <li><b>면접관</b> · 두 번째 답에서 더 분명해진 행동을 하나 짚어 주세요. 다음 질문은 역할을 바꿔 진행하세요.</li>
+    </ol>
+    <div class="row" style="margin-top:10px">
+      <button type="button" class="btn btn-primary">30초 재답변 시작</button>
+      <span class="timer" role="timer" aria-label="재답변 남은 시간">30초</span>
+    </div>
+    <div class="muted" role="status"></div>
+  </details>`);
+  const button = pair.querySelector('button');
+  const clock = pair.querySelector('[role="timer"]');
+  const status = pair.querySelector('[role="status"]');
+  function endAnswer(){
+    stopTimer();
+    button.textContent = '30초 다시 연습';
+    status.textContent = '면접관 차례입니다. “두 번째 답에서는 네가 ___한 게 더 잘 들렸어.”';
+  }
+  button.onclick = ()=>{
+    if(tick){ endAnswer(); return; }
+    const end = Date.now() + 30000;
+    clock.textContent = '30초';
+    button.textContent = '재답변 마침';
+    status.textContent = '지원자 차례입니다.';
+    tick = setInterval(()=>{
+      const seconds = Math.max(0, Math.ceil((end-Date.now())/1000));
+      clock.textContent = seconds+'초';
+      if(seconds===0) endAnswer();
+    }, 250);
+  };
+  pair.ontoggle = ()=>{
+    if(pair.isConnected && !pair.open && tick){
+      stopTimer();
+      clock.textContent = '30초';
+      button.textContent = '30초 재답변 시작';
+      status.textContent = '';
+    }
+  };
+  return pair;
+}
+
 /* 꼬리질문 + 전략 공개 → 자기 점검 */
 function drawTip(v){
   stopTimer(); stopRec();
@@ -1563,6 +1612,7 @@ function drawTip(v){
   }
 
   v.appendChild(el(`<div class="card"><h3>💡 답변 전략</h3><div class="body">${q.tip}</div></div>`));
+  v.appendChild(pairPractice(q));
 
   const chk = el(`<div class="card">
     <h3>스스로 점검</h3>
@@ -1576,6 +1626,7 @@ function drawTip(v){
   v.appendChild(chk);
   chk.querySelectorAll('[data-mk]').forEach(b=>{
     b.onclick = ()=>{
+      stopTimer();
       const mk = +b.dataset.mk;
       mock.marks.push({q, mk});
       if(mk < 2) pushWeak(q, mk);
