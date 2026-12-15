@@ -1,0 +1,53 @@
+/* 취업 면접 설명 장 · 그림(받는 자료)과 같이 복습하자 */
+.iv-fig{margin:.7rem 0;padding:.6rem .7rem;background:#fff;border:1px solid #b9cbc2;border-radius:8px}
+.iv-cap{margin:.1rem 0 .45rem;font-weight:700;color:#1d4d3e}
+.iv-cap small{font-weight:500;color:#4d5e57}
+.iv-fig svg{display:block;width:100%;height:auto;max-width:760px;max-height:330px}
+.iv-explain{margin:0 0 .7rem;padding-bottom:.6rem;border-bottom:1px dashed #b9cbc2}
+.iv-ref{overflow-x:auto}
+.iv-ref p{margin:.25rem 0}
+.iv-ref figure{margin:.3rem 0}
+.iv-ref figcaption{font-size:.9rem;color:#4d5e57}
+.iv-ref table{width:100%;border-collapse:collapse;font-size:.93rem;line-height:1.4;margin:.35rem 0;background:#fff}
+.iv-ref th,.iv-ref td{border:1px solid #8a9a93;padding:.3rem .45rem;text-align:left;vertical-align:top;word-break:keep-all}
+.iv-ref th{background:#eef3f0}
+.iv-ref .c{text-align:center}
+.iv-review{margin:.8rem 0;padding:.6rem .8rem;background:#fff8e6;border:1px solid #d9b45a;border-radius:8px}
+.iv-review-head{margin:0 0 .2rem;font-weight:800;color:#7a5200}
+.iv-q{margin:.2rem 0;font-weight:650}
+.iv-a-row{margin:.35rem 0 .1rem;display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+.iv-reveal{padding:5px 11px;border:1px solid #b08a2e;border-radius:6px;background:#fff;color:#6b4a00;font:inherit;font-weight:700;cursor:pointer}
+.iv-a{flex:1 1 16rem;padding:.25rem .5rem;background:#fff;border-left:4px solid #b08a2e}
+.iv-order{margin:0 0 10px}
+.iv-order a{display:inline-block;padding:7px 12px;border:1px solid #9fb8ad;border-radius:8px;background:#fff;font-weight:700;color:#1d5f4b;text-decoration:none}
+@media (max-width:560px){
+  .iv-fig{padding:.45rem}
+  .iv-ref table{font-size:.86rem}
+  .iv-ref th,.iv-ref td{padding:.22rem .3rem;overflow-wrap:anywhere}
+}
+body.slide-activity-page .iv-fig svg{max-width:100%}
+@media print{
+  body.slide-activity-page .iv-fig{border:1px solid #777;break-inside:avoid;padding:2mm}
+  body.slide-activity-page .iv-fig svg{max-height:70mm;width:auto;max-width:100%}
+  body.slide-activity-page .iv-ref table{font-size:9.5pt}
+  body.slide-activity-page .iv-review{background:#fff;border:1px solid #777}
+}
+@media screen and (max-width:560px){
+  .iv-fig,.iv-explain,.iv-ref{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .iv-fig svg{min-width:600px;max-height:none}
+  .iv-cap{position:sticky;left:0}
+}
+@media print{
+  body.slide-activity-page #slide-activity-record h1{font-size:15pt;margin:0 0 1.5mm}
+  body.slide-activity-page #slide-activity-record > p{margin:0 0 1.5mm}
+  body.slide-activity-page #slide-activity-record section{padding:2.5mm 3.5mm!important;margin:0 0 2.5mm!important;border-radius:2mm}
+  body.slide-activity-page #slide-activity-record section p{margin:.8mm 0}
+  body.slide-activity-page .iv-fig{margin:1mm 0;padding:1.5mm}
+  body.slide-activity-page .iv-fig svg{max-height:50mm}
+  body.slide-activity-page .iv-explain svg{max-height:34mm}
+  body.slide-activity-page .iv-cap{margin:0 0 1mm;font-size:10pt}
+  body.slide-activity-page .iv-ref table{font-size:9.5pt;margin:1mm 0}
+  body.slide-activity-page .iv-ref th,body.slide-activity-page .iv-ref td{padding:.6mm 1.4mm}
+  body.slide-activity-page .record label{font-size:10.5pt}
+  body.slide-activity-page .print-answer{min-height:15mm}
+}
